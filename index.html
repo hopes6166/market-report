@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard BH Phi Nhân Thọ 2013–2024</title>
+<style>
+:root{--navy:#1F3864;--blue:#2E75B6;--lblue:#BDD7EE;--llblue:#DEEAF1;--orange:#E26B0A;--green:#375623;--red:#C00000;--gold:#C9A038;--gray:#8c8c8c;--dgray:#595959;--sw:235px;--hh:54px;--th:40px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f0f2f5;color:#222;font-size:13px;overflow-x:hidden}
+/* header */
+header{position:fixed;top:0;left:0;right:0;height:var(--hh);background:var(--navy);color:#fff;display:flex;align-items:center;padding:0 18px;z-index:200;justify-content:space-between;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.htitle{font-size:14px;font-weight:700}
+.hsub{font-size:9px;opacity:.6;margin-top:2px}
+.hkpis{display:flex;gap:12px}
+.hkpi{background:rgba(255,255,255,.12);border-radius:6px;padding:3px 11px;text-align:center}
+.hkpi b{display:block;font-size:15px}
+.hkpi span{font-size:9px;opacity:.7}
+/* nav */
+nav{position:fixed;top:var(--hh);left:0;right:0;height:var(--th);background:var(--navy);display:flex;z-index:199;border-top:1px solid rgba(255,255,255,.1)}
+nav button{padding:0 20px;border:none;background:transparent;color:rgba(255,255,255,.55);cursor:pointer;font-size:12px;font-weight:600;transition:.2s;border-bottom:3px solid transparent}
+nav button:hover{color:#fff;background:rgba(255,255,255,.07)}
+nav button.act{color:#fff;border-bottom-color:var(--gold);background:rgba(255,255,255,.05)}
+/* layout */
+.app{margin-top:calc(var(--hh) + var(--th));display:flex}
+aside{width:var(--sw);background:#fff;border-right:1px solid #ddd;position:fixed;top:calc(var(--hh)+var(--th));bottom:0;overflow-y:auto;z-index:100;box-shadow:2px 0 6px rgba(0,0,0,.06)}
+.aside-hdr{padding:9px 12px 6px;font-size:10px;font-weight:700;color:var(--dgray);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid #eee;background:#f5f5f5;position:sticky;top:0;z-index:1}
+.srch{padding:7px 9px;border-bottom:1px solid #eee;position:sticky;top:31px;background:#fff;z-index:1}
+.srch input{width:100%;padding:5px 8px;border:1px solid #ddd;border-radius:4px;font-size:11px;outline:none}
+.srch input:focus{border-color:var(--blue)}
+.li{padding:7px 11px;cursor:pointer;border-bottom:1px solid #f5f5f5;display:flex;align-items:center;gap:6px;transition:.15s;font-size:12px}
+.li:hover{background:var(--llblue)}
+.li.act{background:var(--blue);color:#fff;font-weight:700}
+.rk{font-size:10px;color:var(--dgray);min-width:18px;text-align:right;flex-shrink:0}
+.li.act .rk{color:rgba(255,255,255,.6)}
+.br{height:4px;background:var(--lblue);border-radius:2px;width:40px;overflow:hidden;flex-shrink:0}
+.bf{height:100%;background:var(--blue);border-radius:2px}
+.li.act .bf{background:rgba(255,255,255,.55)}
+.li.act .br{background:rgba(255,255,255,.2)}
+.dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+main{margin-left:var(--sw);flex:1;padding:14px;min-width:0}
+/* tabs */
+.tc{display:none}.tc.act{display:block}
+/* detail header */
+.dh{border-radius:8px;padding:12px 16px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#fff}
+.dh h2{font-size:15px;font-weight:700}
+.dh .meta{font-size:10px;opacity:.7;margin-top:2px}
+.kr{display:flex;gap:7px;flex-wrap:wrap}
+.kc{background:rgba(255,255,255,.13);border-radius:6px;padding:6px 12px;min-width:105px;text-align:center}
+.kc .kv{font-size:16px;font-weight:700}
+.kc .kl{font-size:9px;opacity:.7}
+.kc .ks{font-size:10px;margin-top:1px}
+.up{color:#7FBA00}.dn{color:#FF8080}
+/* grids */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px}
+.g12{display:grid;grid-template-columns:1.55fr 1fr;gap:12px;margin-bottom:12px}
+/* cards */
+.cc{background:#fff;border-radius:8px;padding:12px 14px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.cc h3{font-size:10px;font-weight:700;color:var(--navy);margin-bottom:8px;text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid #f0f0f0;padding-bottom:6px}
+/* table */
+.tw{max-height:250px;overflow-y:auto}
+table{width:100%;border-collapse:collapse;font-size:11px}
+th{background:var(--navy);color:#fff;padding:6px 9px;font-size:10px;text-align:center;position:sticky;top:0}
+td{padding:5px 9px;border-bottom:1px solid #f0f0f0;text-align:right}
+td:first-child{text-align:left;font-weight:600}
+tr:nth-child(even) td{background:var(--llblue)}
+tr:hover td{background:var(--lblue)}
+.lrh{color:var(--red);font-weight:700}
+.lrm{color:var(--orange);font-weight:600}
+.lrl{color:var(--green)}
+/* SVG charts */
+svg{width:100%;overflow:visible}
+.axis text{font-size:10px;fill:#666}
+.axis line,.axis path{stroke:#ddd;stroke-width:1}
+.grid line{stroke:#f0f0f0;stroke-width:1}
+.tooltip-box{pointer-events:none;position:fixed;background:rgba(30,30,30,.92);color:#fff;font-size:11px;padding:8px 11px;border-radius:6px;z-index:999;max-width:220px;line-height:1.6;display:none}
+/* legend */
+.lgd{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:6px;font-size:10px}
+.lgd-item{display:flex;align-items:center;gap:5px;cursor:default}
+.lgd-swatch{width:14px;height:3px;border-radius:2px;flex-shrink:0}
+.lgd-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+@media(max-width:900px){.g2,.g3,.g12{grid-template-columns:1fr}.hkpis{display:none}}
+</style>
+</head>
+<body>
+<div class="tooltip-box" id="tt"></div>
+
+<header>
+  <div><div class="htitle">🏦 Dashboard Thị Trường Bảo Hiểm Phi Nhân Thọ Việt Nam 2013–2024</div>
+  <div class="hsub">Nguồn: Báo cáo 12 tháng – Cục Quản lý, Giám sát Bảo hiểm (ISA) | Đơn vị: Tỷ đồng</div></div>
+  <div class="hkpis" id="hkpis"></div>
+</header>
+
+<nav>
+  <button class="act" onclick="tab('ov',this)">📊 Tổng Quan</button>
+  <button onclick="tab('co',this)">🏢 Theo Công Ty</button>
+  <button onclick="tab('lob',this)">📋 Theo Nghiệp Vụ</button>
+</nav>
+
+<div class="app">
+<aside id="aside">
+  <div class="aside-hdr" id="ashdr">Nghiệp vụ</div>
+  <div class="srch" id="srch" style="display:none"><input id="sin" placeholder="🔍 Tìm công ty..." oninput="filterCo()"></div>
+  <div id="slist"></div>
+</aside>
+<main>
+
+<!-- TAB: OVERVIEW -->
+<div class="tc act" id="tab-ov">
+  <div class="dh" style="background:linear-gradient(135deg,#1F3864,#2E75B6)">
+    <div><h2>Tổng Quan Thị Trường BH Phi Nhân Thọ 2013–2024</h2>
+    <div class="meta">Chọn tab "Theo Công Ty" hoặc "Theo Nghiệp Vụ" để xem biểu đồ tương tác</div></div>
+    <div class="kr" id="ovkpis"></div>
+  </div>
+  <div class="g12">
+    <div class="cc" id="cc-ovT"><h3>📈 Xu hướng phí BH gốc & phí giữ lại (tỷ đồng)</h3><div id="ovT"></div></div>
+    <div class="cc" id="cc-ovP"><h3>🥧 Cơ cấu nghiệp vụ năm 2024</h3><div id="ovP"></div></div>
+  </div>
+  <div class="g2">
+    <div class="cc"><h3>📊 Tốc độ tăng trưởng hàng năm (%)</h3><div id="ovG"></div></div>
+    <div class="cc"><h3>🔴 Tỷ lệ bồi thường theo nghiệp vụ 2024</h3><div id="ovL"></div></div>
+  </div>
+  <div class="g2">
+    <div class="cc"><h3>🏆 Top 10 thị phần công ty năm 2024</h3><div id="ovTop"></div></div>
+    <div class="cc"><h3>📉 Tỷ lệ giữ lại phí qua các năm (%)</h3><div id="ovR"></div></div>
+  </div>
+</div>
+
+<!-- TAB: COMPANY -->
+<div class="tc" id="tab-co">
+  <div class="dh" id="codh" style="background:linear-gradient(135deg,#1F3864,#2E75B6)">
+    <div><h2 id="cotit">← Chọn công ty từ danh sách bên trái</h2>
+    <div class="meta" id="cometa">Click tên công ty để xem chi tiết</div></div>
+    <div class="kr" id="cokpis"></div>
+  </div>
+  <div class="g2">
+    <div class="cc"><h3>📈 Phí BH gốc & giữ lại qua các năm (tỷ đồng)</h3><div id="coT"></div></div>
+    <div class="cc"><h3>📊 Tốc độ tăng trưởng hàng năm (%)</h3><div id="coG"></div></div>
+  </div>
+  <div class="g2">
+    <div class="cc"><h3>🥧 Thị phần so với toàn thị trường (2024)</h3><div id="coS"></div></div>
+    <div class="cc"><h3>📉 Tỷ lệ giữ lại phí qua các năm (%)</h3><div id="coR"></div></div>
+  </div>
+  <div class="cc" style="margin-bottom:12px"><h3>📑 Bảng dữ liệu chi tiết</h3>
+  <div class="tw"><table id="coTbl"></table></div></div>
+</div>
+
+<!-- TAB: LOB -->
+<div class="tc" id="tab-lob">
+  <div class="dh" id="lobdh" style="background:linear-gradient(135deg,#375623,#2E75B6)">
+    <div><h2 id="lobtit">← Chọn nghiệp vụ từ danh sách bên trái</h2>
+    <div class="meta" id="lobmeta">Click nghiệp vụ để xem chi tiết</div></div>
+    <div class="kr" id="lobkpis"></div>
+  </div>
+  <div class="g3">
+    <div class="cc"><h3>📈 Phí BH gốc (tỷ đồng)</h3><div id="lobRev"></div></div>
+    <div class="cc"><h3>🔴 Bồi thường gốc (tỷ đồng)</h3><div id="lobCls"></div></div>
+    <div class="cc"><h3>📊 Tỷ lệ bồi thường (%)</h3><div id="lobLR"></div></div>
+  </div>
+  <div class="g2">
+    <div class="cc"><h3>🥧 Tỷ trọng trong tổng thị trường 2024</h3><div id="lobSh"></div></div>
+    <div class="cc"><h3>📊 Tăng trưởng NV này vs toàn thị trường</h3><div id="lobVM"></div></div>
+  </div>
+  <div class="cc" style="margin-bottom:12px"><h3>📑 Bảng dữ liệu chi tiết</h3>
+  <div class="tw"><table id="lobTbl"></table></div></div>
+</div>
+</main>
+</div>
+
+<script>
+const D={"years":[2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"lobs":["BH Xe cơ giới","BH Sức khỏe","BH Cháy nổ","BH Tài sản","BH Thân tàu & TNDS","BH Hàng hóa vận chuyển","BH Trách nhiệm","BH Hàng không","BH Nông nghiệp","BH Tín dụng & Rủi ro TC","BH Khác"],"companies":["PVI","Bảo Việt","Bảo Minh","MIC","BIC","PJICO","VBI","PTI","BSH","VNI","OPES","GIC","ABIC","AAA","MSIG","Bảo Long","Samsung Vina","BH LP Bank","UIC","TMIV","HDI","Liberty","TIC","Chubb","Cathay","Fubon","VASS","BHV","AIG","QBE","Bảo lãnh Seoul","Phú Hưng","HVI","Groupama","ACE","BVTM","Xuân Thành"],"market":{"2013":{"direct":24454990.0,"net":16866116.0},"2014":{"direct":27506695.0,"net":19252345.0},"2015":{"direct":32150705.0,"net":23149688.0},"2016":{"direct":36996712.0,"net":27031486.0},"2017":{"direct":41344055.0,"net":30036551.57},"2018":{"direct":46652682.36,"net":31914802.92},"2019":{"direct":52842223.0,"net":36054348.0},"2020":{"direct":55806986.79,"net":37673760.17},"2021":{"direct":57878584.56,"net":37286875.37},"2022":{"direct":69161378.12,"net":45649880.35},"2023":{"direct":71038161.0,"net":46003614.03},"2024":{"direct":79528645.18,"net":51570561.57}},"company_data":{"PVI":{"2013":{"direct":5099967.0,"net":2335330.0},"2014":{"direct":5805743.0,"net":2884553.0},"2015":{"direct":6675320.0,"net":3667814.0},"2016":{"direct":6658161.0,"net":3530629.0},"2017":{"direct":6689426.0,"net":3471851.0},"2018":{"direct":6873764.0,"net":3019244.0},"2019":{"direct":7297183.0,"net":3290901.0},"2020":{"direct":7401610.0,"net":3451603.0},"2021":{"direct":8291247.0,"net":3612155.0},"2022":{"direct":10032094.0,"net":4268907.0},"2023":{"direct":11002075.0,"net":4761680.0},"2024":{"direct":13346214.0,"net":5523716.0}},"Bảo Việt":{"2013":{"direct":5673151.0,"net":4626751.0},"2014":{"direct":5697986.0,"net":4895795.0},"2015":{"direct":5896897.0,"net":5098238.0},"2016":{"direct":6621927.0,"net":5480880.0},"2017":{"direct":8050894.0,"net":6420408.0},"2018":{"direct":9852925.0,"net":6935109.0},"2019":{"direct":10297042.0,"net":7165269.0},"2020":{"direct":9692212.0,"net":5767509.0},"2021":{"direct":8949205.0,"net":5052343.0},"2022":{"direct":9762862.0,"net":6661684.0},"2023":{"direct":10146999.0,"net":6910515.0},"2024":{"direct":10435136.68,"net":7152348.38}},"Bảo Minh":{"2013":{"direct":2299838.0,"net":1881683.0},"2014":{"direct":2601107.0,"net":2161976.0},"2015":{"direct":2822292.0,"net":2324833.0},"2016":{"direct":3101986.0,"net":2630794.0},"2017":{"direct":3395912.0,"net":2970893.0},"2018":{"direct":3547816.0,"net":3012765.0},"2019":{"direct":3874338.0,"net":3343986.0},"2020":{"direct":4295331.0,"net":3670846.0},"2021":{"direct":4496392.0,"net":3670254.0},"2022":{"direct":5398971.0,"net":4529424.0},"2023":{"direct":5559731.0,"net":4558584.0},"2024":{"direct":5959753.16,"net":4976593.33}},"MIC":{"2013":{"direct":693069.0,"net":586094.0},"2014":{"direct":1011656.0,"net":919502.0},"2015":{"direct":1443176.0,"net":1241459.0},"2016":{"direct":1760837.0,"net":1430053.0},"2017":{"direct":1920811.0,"net":1580860.0},"2018":{"direct":1924851.39,"net":1444819.67},"2019":{"direct":2506601.0,"net":1823006.0},"2020":{"direct":3156614.0,"net":2143112.0},"2021":{"direct":3932263.0,"net":2246211.0},"2022":{"direct":5203844.0,"net":2752188.0},"2023":{"direct":4678400.0,"net":2395144.0},"2024":{"direct":5017239.64,"net":2605649.83}},"BIC":{"2013":{"direct":790558.0,"net":558109.0},"2014":{"direct":990402.0,"net":714293.0},"2015":{"direct":1278470.0,"net":949166.0},"2016":{"direct":1476405.0,"net":1117204.0},"2017":{"direct":1594278.0,"net":1249655.0},"2018":{"direct":1777400.84,"net":1386514.48},"2019":{"direct":2013129.0,"net":1523428.0},"2020":{"direct":2362707.0,"net":1814703.0},"2021":{"direct":2678961.0,"net":1981873.0},"2022":{"direct":3557711.0,"net":2637228.0},"2023":{"direct":4558310.0,"net":3604015.0},"2024":{"direct":4879742.39,"net":3933190.67}},"PJICO":{"2013":{"direct":1984460.0,"net":1678595.0},"2014":{"direct":2134412.0,"net":1676428.0},"2015":{"direct":2240537.0,"net":1857150.0},"2016":{"direct":2494436.0,"net":2010624.0},"2017":{"direct":2611657.0,"net":2183516.0},"2018":{"direct":2809333.0,"net":2196886.0},"2019":{"direct":3066198.0,"net":2347063.0},"2020":{"direct":3508664.0,"net":2780656.5},"2021":{"direct":3344093.0,"net":2484526.9},"2022":{"direct":3772211.0,"net":2690760.7},"2023":{"direct":4023436.0,"net":2774016.0},"2024":{"direct":4396505.47,"net":3085855.94}},"VBI":{"2013":{"direct":146091.0,"net":100849.0},"2014":{"direct":275989.0,"net":221431.0},"2015":{"direct":505034.0,"net":363706.0},"2016":{"direct":707830.0,"net":517865.0},"2017":{"direct":889718.0,"net":777034.0},"2018":{"direct":1475886.0,"net":1345597.0},"2019":{"direct":1891597.0,"net":1754587.0},"2020":{"direct":2069285.0,"net":1831650.0},"2021":{"direct":2307358.0,"net":1889376.0},"2022":{"direct":3052925.0,"net":2566575.0},"2023":{"direct":3552923.0,"net":3068333.0},"2024":{"direct":4159531.0,"net":3566305.12}},"PTI":{"2013":{"direct":1478438.0,"net":1294504.0},"2014":{"direct":1718207.0,"net":1492748.0},"2015":{"direct":2461655.0,"net":2000866.0},"2016":{"direct":3096470.0,"net":2543567.0},"2017":{"direct":3206367.0,"net":2281618.0},"2018":{"direct":4159480.0,"net":2871286.0},"2019":{"direct":5692726.0,"net":3561430.0},"2020":{"direct":5959244.0,"net":4402261.0},"2021":{"direct":5836199.0,"net":4211368.0},"2022":{"direct":6265964.0,"net":4695055.0},"2023":{"direct":5076714.0,"net":3579802.0},"2024":{"direct":4016112.65,"net":2922120.9}},"BSH":{"2013":{"direct":218004.0,"net":181799.0},"2014":{"direct":317087.0,"net":273921.0},"2015":{"direct":371910.0,"net":333738.0},"2016":{"direct":460403.0,"net":397235.0},"2017":{"direct":601604.0,"net":518387.0},"2018":{"direct":871192.0,"net":633148.0},"2019":{"direct":1472995.0,"net":1407454.0},"2020":{"direct":2363671.0,"net":2278111.06},"2021":{"direct":2691250.0,"net":2417256.33},"2022":{"direct":3042628.0,"net":2851600.49},"2023":{"direct":2985144.0,"net":2279032.0},"2024":{"direct":3130980.74,"net":2554160.48}},"VNI":{"2013":{"direct":440789.0,"net":150746.0},"2014":{"direct":380218.0,"net":155196.0},"2015":{"direct":308031.0,"net":189956.0},"2016":{"direct":462646.0,"net":344433.0},"2017":{"direct":637714.0,"net":475475.0},"2018":{"direct":902615.0,"net":669680.0},"2019":{"direct":1180211.0,"net":1019304.0},"2020":{"direct":1708387.0,"net":1251930.0},"2021":{"direct":2178945.0,"net":1498867.0},"2022":{"direct":2812266.0,"net":2010830.0},"2023":{"direct":2547250.0,"net":1451913.0},"2024":{"direct":2894894.0,"net":1947639.0}},"OPES":{"2013":{"direct":0,"net":0},"2014":{"direct":0,"net":0},"2015":{"direct":0,"net":0},"2016":{"direct":0,"net":0},"2017":{"direct":0,"net":0},"2018":{"direct":0,"net":0},"2019":{"direct":0,"net":0},"2020":{"direct":0,"net":0},"2021":{"direct":0,"net":0},"2022":{"direct":1414196.37,"net":842778.95},"2023":{"direct":1397084.0,"net":910628.0},"2024":{"direct":2630269.7,"net":1893138.85}},"GIC":{"2013":{"direct":490783.0,"net":336432.0},"2014":{"direct":590393.0,"net":310806.0},"2015":{"direct":556032.0,"net":364145.0},"2016":{"direct":702891.0,"net":552515.0},"2017":{"direct":1151012.0,"net":534504.0},"2018":{"direct":1235235.93,"net":700756.95},"2019":{"direct":1382208.0,"net":757169.0},"2020":{"direct":1704737.67,"net":835337.58},"2021":{"direct":1550919.22,"net":1094388.84},"2022":{"direct":2047064.78,"net":1445984.18},"2023":{"direct":1769356.0,"net":1136670.0},"2024":{"direct":2456553.27,"net":1451325.93}},"ABIC":{"2013":{"direct":530845.0,"net":490437.0},"2014":{"direct":636935.0,"net":599252.0},"2015":{"direct":794757.0,"net":771326.0},"2016":{"direct":1096103.0,"net":1042480.0},"2017":{"direct":1235110.0,"net":1183834.99},"2018":{"direct":1413431.0,"net":1346849.0},"2019":{"direct":1742509.0,"net":1655976.0},"2020":{"direct":1905659.0,"net":1799637.0},"2021":{"direct":1957311.0,"net":1833334.0},"2022":{"direct":2118235.0,"net":1936251.0},"2023":{"direct":1998106.0,"net":1790759.0},"2024":{"direct":2301313.76,"net":2056649.83}},"AAA":{"2013":{"direct":529024.0,"net":499156.0},"2014":{"direct":414555.0,"net":386564.0},"2015":{"direct":268046.0,"net":244450.0},"2016":{"direct":280957.0,"net":252662.0},"2017":{"direct":242748.0,"net":214769.0},"2018":{"direct":241373.07,"net":204751.87},"2019":{"direct":218202.0,"net":174817.0},"2020":{"direct":196009.0,"net":151647.0},"2021":{"direct":188750.0,"net":141378.0},"2022":{"direct":275298.0,"net":206189.0},"2023":{"direct":612098.0,"net":535822.0},"2024":{"direct":1586204.77,"net":795225.35}},"MSIG":{"2013":{"direct":331138.0,"net":123161.0},"2014":{"direct":410847.0,"net":152869.0},"2015":{"direct":508192.0,"net":202753.0},"2016":{"direct":624143.0,"net":275214.0},"2017":{"direct":679127.0,"net":295796.0},"2018":{"direct":792194.0,"net":291543.0},"2019":{"direct":882756.0,"net":323950.0},"2020":{"direct":938879.0,"net":348494.0},"2021":{"direct":1011580.0,"net":376059.0},"2022":{"direct":1334817.0,"net":642048.0},"2023":{"direct":1504933.0,"net":783325.0},"2024":{"direct":1378723.0,"net":697904.0}},"Bảo Long":{"2013":{"direct":428510.0,"net":389902.0},"2014":{"direct":506144.0,"net":432448.0},"2015":{"direct":568888.0,"net":483454.0},"2016":{"direct":767364.0,"net":669661.0},"2017":{"direct":892990.0,"net":801846.0},"2018":{"direct":1020029.0,"net":697078.08},"2019":{"direct":1136747.0,"net":704593.0},"2020":{"direct":1274704.0,"net":885039.0},"2021":{"direct":1237060.0,"net":910820.0},"2022":{"direct":1360905.0,"net":1057967.0},"2023":{"direct":1262966.0,"net":1112714.03},"2024":{"direct":1357031.38,"net":1202429.09}},"Samsung Vina":{"2013":{"direct":917061.0,"net":75364.0},"2014":{"direct":1136884.0,"net":73117.0},"2015":{"direct":1260599.0,"net":69611.0},"2016":{"direct":1039501.0,"net":55664.0},"2017":{"direct":1083332.0,"net":63350.0},"2018":{"direct":1230341.0,"net":79255.0},"2019":{"direct":1073845.0,"net":92759.0},"2020":{"direct":1006115.0,"net":75767.0},"2021":{"direct":1105223.0,"net":74891.0},"2022":{"direct":1138566.0,"net":58452.0},"2023":{"direct":1214435.0,"net":61428.0},"2024":{"direct":1169651.31,"net":64151.37}},"BH LP Bank":{"2013":{"direct":0,"net":0},"2014":{"direct":0,"net":0},"2015":{"direct":0,"net":0},"2016":{"direct":0,"net":0},"2017":{"direct":0,"net":0},"2018":{"direct":0,"net":0},"2019":{"direct":0,"net":0},"2020":{"direct":0,"net":0},"2021":{"direct":0,"net":0},"2022":{"direct":0,"net":0},"2023":{"direct":885369.0,"net":724936.0},"2024":{"direct":1034673.25,"net":839051.52}},"UIC":{"2013":{"direct":226410.0,"net":50421.0},"2014":{"direct":270804.0,"net":68835.0},"2015":{"direct":342632.0,"net":106769.0},"2016":{"direct":672929.0,"net":402039.0},"2017":{"direct":814725.0,"net":482636.0},"2018":{"direct":629502.0,"net":242326.0},"2019":{"direct":676342.0,"net":226321.0},"2020":{"direct":750732.0,"net":218842.0},"2021":{"direct":793021.0,"net":245945.0},"2022":{"direct":944211.23,"net":254732.29},"2023":{"direct":952588.0,"net":259320.0},"2024":{"direct":950744.49,"net":228756.59}},"TMIV":{"2013":{"direct":0,"net":0},"2014":{"direct":0,"net":0},"2015":{"direct":0,"net":0},"2016":{"direct":0,"net":0},"2017":{"direct":0,"net":0},"2018":{"direct":0,"net":0},"2019":{"direct":0,"net":0},"2020":{"direct":683314.0,"net":263168.0},"2021":{"direct":752683.0,"net":287625.0},"2022":{"direct":836612.0,"net":307230.0},"2023":{"direct":934883.0,"net":317572.0},"2024":{"direct":945727.68,"net":342461.95}},"HDI":{"2013":{"direct":0,"net":0},"2014":{"direct":0,"net":0},"2015":{"direct":0,"net":0},"2016":{"direct":0,"net":0},"2017":{"direct":0,"net":0},"2018":{"direct":0,"net":0},"2019":{"direct":0,"net":0},"2020":{"direct":20821.3,"net":5798.0},"2021":{"direct":263699.6,"net":231436.7},"2022":{"direct":521975.0,"net":485129.6},"2023":{"direct":546082.0,"net":515243.0},"2024":{"direct":678451.66,"net":635227.45}},"Liberty":{"2013":{"direct":448921.0,"net":422818.0},"2014":{"direct":519014.0,"net":493694.0},"2015":{"direct":518742.0,"net":497553.0},"2016":{"direct":544652.0,"net":522417.0},"2017":{"direct":565869.0,"net":540157.0},"2018":{"direct":596883.0,"net":573901.0},"2019":{"direct":748298.0,"net":721088.0},"2020":{"direct":717221.0,"net":693944.0},"2021":{"direct":596724.0,"net":574992.0},"2022":{"direct":601614.0,"net":578240.0},"2023":{"direct":615253.0,"net":596417.0},"2024":{"direct":674553.14,"net":646478.07}},"TIC":{"2013":{"direct":0,"net":0},"2014":{"direct":0,"net":0},"2015":{"direct":0,"net":0},"2016":{"direct":0,"net":0},"2017":{"direct":0,"net":0},"2018":{"direct":0,"net":0},"2019":{"direct":0,"net":0},"2020":{"direct":0,"net":0},"2021":{"direct":0,"net":0},"2022":{"direct":0,"net":0},"2023":{"direct":84427.0,"net":81394.0},"2024":{"direct":649763.25,"net":531688.0}},"Chubb":{"2013":{"direct":0,"net":0},"2014":{"direct":0,"net":0},"2015":{"direct":0,"net":0},"2016":{"direct":151934.0,"net":34365.0},"2017":{"direct":154192.0,"net":62523.0},"2018":{"direct":168824.0,"net":67863.0},"2019":{"direct":225561.0,"net":54986.0},"2020":{"direct":220385.0,"net":96254.0},"2021":{"direct":300160.0,"net":122400.0},"2022":{"direct":408653.0,"net":189185.0},"2023":{"direct":486451.0,"net":214701.0},"2024":{"direct":599489.5,"net":198740.49}},"Cathay":{"2013":{"direct":90375.0,"net":46893.0},"2014":{"direct":81701.0,"net":33813.0},"2015":{"direct":112792.0,"net":47388.0},"2016":{"direct":177543.0,"net":77542.0},"2017":{"direct":203619.0,"net":112001.0},"2018":{"direct":247248.0,"net":121805.0},"2019":{"direct":337984.0,"net":150801.0},"2020":{"direct":371699.0,"net":213902.0},"2021":{"direct":421363.0,"net":228287.0},"2022":{"direct":531651.0,"net":282994.0},"2023":{"direct":580995.0,"net":309524.0},"2024":{"direct":572686.0,"net":302611.0}},"Fubon":{"2013":{"direct":161248.0,"net":55486.0},"2014":{"direct":194175.0,"net":49694.0},"2015":{"direct":231289.0,"net":72641.0},"2016":{"direct":290056.0,"net":99618.0},"2017":{"direct":381106.0,"net":129585.0},"2018":{"direct":459207.15,"net":160679.86},"2019":{"direct":486642.0,"net":148981.0},"2020":{"direct":502913.0,"net":197994.0},"2021":{"direct":597148.82,"net":198735.52},"2022":{"direct":600367.83,"net":207955.66},"2023":{"direct":589108.0,"net":207081.0},"2024":{"direct":544424.4,"net":203002.98}},"VASS":{"2013":{"direct":272224.0,"net":268470.0},"2014":{"direct":462886.0,"net":432886.0},"2015":{"direct":1287421.0,"net":1282063.0},"2016":{"direct":1978726.0,"net":1948677.0},"2017":{"direct":2573375.0,"net":2550196.0},"2018":{"direct":2732197.0,"net":2673441.11},"2019":{"direct":2732075.0,"net":2685513.0},"2020":{"direct":1698493.0,"net":1597181.31},"2021":{"direct":964642.0,"net":918013.94},"2022":{"direct":420260.0,"net":399627.53},"2023":{"direct":492028.0,"net":462033.0},"2024":{"direct":526407.51,"net":509008.37}},"BHV":{"2013":{"direct":0,"net":0},"2014":{"direct":0,"net":0},"2015":{"direct":129818.0,"net":83078.0},"2016":{"direct":217512.0,"net":178050.0},"2017":{"direct":278704.0,"net":259847.0},"2018":{"direct":138128.0,"net":114618.0},"2019":{"direct":132716.0,"net":90882.0},"2020":{"direct":124043.0,"net":88791.0},"2021":{"direct":119257.0,"net":82209.0},"2022":{"direct":175461.0,"net":71263.0},"2023":{"direct":334453.0,"net":153336.0},"2024":{"direct":496853.49,"net":203979.32}},"AIG":{"2013":{"direct":374172.0,"net":184313.0},"2014":{"direct":431443.0,"net":230584.0},"2015":{"direct":480724.0,"net":225356.0},"2016":{"direct":524832.0,"net":191551.0},"2017":{"direct":406127.0,"net":112462.0},"2018":{"direct":383266.0,"net":102390.0},"2019":{"direct":400403.0,"net":101845.0},"2020":{"direct":360126.0,"net":40752.0},"2021":{"direct":461451.0,"net":35049.0},"2022":{"direct":348825.0,"net":75670.0},"2023":{"direct":360544.0,"net":104090.0},"2024":{"direct":397130.81,"net":108030.02}},"QBE":{"2013":{"direct":108192.0,"net":96967.0},"2014":{"direct":109995.0,"net":110010.0},"2015":{"direct":140747.0,"net":142468.0},"2016":{"direct":153447.0,"net":162469.0},"2017":{"direct":198237.0,"net":201185.0},"2018":{"direct":212165.79,"net":209691.42},"2019":{"direct":252131.0,"net":270783.0},"2020":{"direct":201616.02,"net":255074.36},"2021":{"direct":177312.96,"net":326837.35},"2022":{"direct":214478.57,"net":305027.93},"2023":{"direct":215214.0,"net":298127.0},"2024":{"direct":237669.41,"net":317521.87}},"Bảo lãnh Seoul":{"2013":{"direct":0,"net":0},"2014":{"direct":0,"net":0},"2015":{"direct":9830.0,"net":9830.0},"2016":{"direct":27200.0,"net":26732.0},"2017":{"direct":25243.0,"net":25243.0},"2018":{"direct":45375.0,"net":45108.0},"2019":{"direct":29134.0,"net":29134.0},"2020":{"direct":31236.0,"net":31030.0},"2021":{"direct":28374.0,"net":28374.0},"2022":{"direct":36134.0,"net":36134.0},"2023":{"direct":30601.0,"net":30601.0},"2024":{"direct":59610.0,"net":58401.0}},"Phú Hưng":{"2013":{"direct":10813.0,"net":11089.0},"2014":{"direct":28960.0,"net":14980.0},"2015":{"direct":52138.0,"net":21273.0},"2016":{"direct":98150.0,"net":34616.0},"2017":{"direct":115763.0,"net":26893.0},"2018":{"direct":85750.77,"net":28622.28},"2019":{"direct":74091.0,"net":23040.0},"2020":{"direct":66298.8,"net":22377.36},"2021":{"direct":63925.96,"net":14631.79},"2022":{"direct":68479.34,"net":12596.02},"2023":{"direct":40205.0,"net":14859.0},"2024":{"direct":44603.66,"net":17198.85}},"HVI":{"2013":{"direct":79343.0,"net":44834.0},"2014":{"direct":93540.0,"net":49162.0},"2015":{"direct":0,"net":0},"2016":{"direct":0,"net":0},"2017":{"direct":0,"net":0},"2018":{"direct":0,"net":0},"2019":{"direct":0,"net":0},"2020":{"direct":0,"net":0},"2021":{"direct":0,"net":0},"2022":{"direct":0,"net":0},"2023":{"direct":0,"net":0},"2024":{"direct":0,"net":0}},"Groupama":{"2013":{"direct":82512.0,"net":37539.0},"2014":{"direct":93010.0,"net":44907.0},"2015":{"direct":114461.0,"net":65042.0},"2016":{"direct":112805.0,"net":65863.0},"2017":{"direct":25504.0,"net":21388.58},"2018":{"direct":816.42,"net":816.2},"2019":{"direct":14.0,"net":10.0},"2020":{"direct":0,"net":0},"2021":{"direct":0,"net":0},"2022":{"direct":0,"net":0},"2023":{"direct":0,"net":0},"2024":{"direct":0,"net":0}},"ACE":{"2013":{"direct":78329.0,"net":26563.0},"2014":{"direct":87654.0,"net":36732.0},"2015":{"direct":172736.0,"net":29942.0},"2016":{"direct":0,"net":0},"2017":{"direct":0,"net":0},"2018":{"direct":0,"net":0},"2019":{"direct":0,"net":0},"2020":{"direct":0,"net":0},"2021":{"direct":0,"net":0},"2022":{"direct":0,"net":0},"2023":{"direct":0,"net":0},"2024":{"direct":0,"net":0}},"BVTM":{"2013":{"direct":286247.0,"net":139522.0},"2014":{"direct":317102.0,"net":156298.0},"2015":{"direct":375475.0,"net":178654.0},"2016":{"direct":421195.0,"net":164350.0},"2017":{"direct":452367.0,"net":219961.0},"2018":{"direct":538926.0,"net":248876.0},"2019":{"direct":643854.0,"net":265055.0},"2020":{"direct":0,"net":0},"2021":{"direct":0,"net":0},"2022":{"direct":0,"net":0},"2023":{"direct":0,"net":0},"2024":{"direct":0,"net":0}},"Xuân Thành":{"2013":{"direct":184478.0,"net":172289.0},"2014":{"direct":187846.0,"net":179851.0},"2015":{"direct":222064.0,"net":224966.0},"2016":{"direct":273671.0,"net":271249.0},"2017":{"direct":266524.0,"net":268677.0},"2018":{"direct":286531.0,"net":265061.0},"2019":{"direct":374691.0,"net":340217.0},"2020":{"direct":514260.0,"net":460349.0},"2021":{"direct":582066.0,"net":497238.0},"2022":{"direct":862098.0,"net":590173.0},"2023":{"direct":0,"net":0},"2024":{"direct":0,"net":0}}},"lob_revenue":{"2013":{"BH Sức khỏe":5091792.0,"BH Hàng hóa vận chuyển":2163417.0,"BH Hàng không":585120.0,"BH Xe cơ giới":6849960.0,"BH Cháy nổ":1768586.0,"BH Khác":110007.0,"BH Thân tàu & TNDS":1674211.0,"BH Trách nhiệm":612501.0,"BH Nông nghiệp":195274.0,"BH Tín dụng & Rủi ro TC":63866.0,"BH Tài sản":5340256.0},"2014":{"BH Sức khỏe":5991527.0,"BH Tài sản":5759941.0,"BH Hàng hóa vận chuyển":2486321.0,"BH Hàng không":529215.0,"BH Xe cơ giới":7749443.0,"BH Cháy nổ":2240967.0,"BH Thân tàu & TNDS":1846311.0,"BH Trách nhiệm":634894.0,"BH Tín dụng & Rủi ro TC":102050.0,"BH Khác":134944.0,"BH Nông nghiệp":31082.0},"2015":{"BH Sức khỏe":7611978.0,"BH Tài sản":6008197.0,"BH Hàng hóa vận chuyển":2311302.0,"BH Hàng không":545161.0,"BH Xe cơ giới":9697851.0,"BH Cháy nổ":2873067.0,"BH Thân tàu & TNDS":2054201.0,"BH Trách nhiệm":703307.0,"BH Tín dụng & Rủi ro TC":152121.0,"BH Khác":148736.0,"BH Nông nghiệp":44784.0},"2016":{"BH Sức khỏe":9686598.0,"BH Tài sản":5730633.0,"BH Hàng hóa vận chuyển":2218095.0,"BH Hàng không":696366.0,"BH Xe cơ giới":12054697.0,"BH Cháy nổ":2919041.0,"BH Thân tàu & TNDS":2393683.0,"BH Trách nhiệm":810428.0,"BH Tín dụng & Rủi ro TC":191182.0,"BH Khác":253786.0,"BH Nông nghiệp":42203.0},"2017":{"BH Sức khỏe":12214832.0,"BH Tài sản":5857414.0,"BH Hàng hóa vận chuyển":2338213.0,"BH Hàng không":623293.0,"BH Xe cơ giới":13245246.0,"BH Cháy nổ":3321818.0,"BH Thân tàu & TNDS":2291222.0,"BH Trách nhiệm":927435.0,"BH Tín dụng & Rủi ro TC":215135.0,"BH Khác":264031.0,"BH Nông nghiệp":45416.0},"2018":{"BH Sức khỏe":14445529.8,"BH Tài sản":6320761.88,"BH Hàng hóa vận chuyển":2591630.7,"BH Hàng không":642798.31,"BH Xe cơ giới":14423146.92,"BH Cháy nổ":4223799.37,"BH Thân tàu & TNDS":2114342.81,"BH Trách nhiệm":1017620.43,"BH Tín dụng & Rủi ro TC":557831.23,"BH Khác":268693.25,"BH Nông nghiệp":46527.66},"2019":{"BH Sức khỏe":17149437.0,"BH Tài sản":6069148.0,"BH Hàng hóa vận chuyển":2530828.0,"BH Hàng không":820361.0,"BH Xe cơ giới":16228264.0,"BH Cháy nổ":5908483.0,"BH Thân tàu & TNDS":2126577.0,"BH Trách nhiệm":1066335.0,"BH Tín dụng & Rủi ro TC":666876.0,"BH Khác":226655.0,"BH Nông nghiệp":49259.0},"2020":{"BH Sức khỏe":17697191.99,"BH Tài sản":7163101.95,"BH Hàng hóa vận chuyển":2260463.06,"BH Hàng không":700796.12,"BH Xe cơ giới":17232168.5,"BH Cháy nổ":6422761.49,"BH Thân tàu & TNDS":2052677.73,"BH Trách nhiệm":1090113.09,"BH Tín dụng & Rủi ro TC":881105.64,"BH Khác":261181.22,"BH Nông nghiệp":45426.0},"2021":{"BH Sức khỏe":18024671.44,"BH Tài sản":7956170.16,"BH Hàng hóa vận chuyển":2746887.23,"BH Hàng không":1009458.35,"BH Xe cơ giới":16164685.65,"BH Cháy nổ":7225417.25,"BH Thân tàu & TNDS":2345028.58,"BH Trách nhiệm":1316134.21,"BH Tín dụng & Rủi ro TC":758920.56,"BH Khác":243157.6,"BH Nông nghiệp":88052.53},"2022":{"BH Sức khỏe":23702996.56,"BH Tài sản":7732232.36,"BH Hàng hóa vận chuyển":3176920.11,"BH Hàng không":1060376.56,"BH Xe cơ giới":18127539.26,"BH Cháy nổ":9783988.12,"BH Thân tàu & TNDS":2811246.01,"BH Trách nhiệm":1444973.85,"BH Tín dụng & Rủi ro TC":847510.23,"BH Khác":431215.7,"BH Nông nghiệp":42378.36},"2023":{"BH Sức khỏe":20161536.0,"BH Khác":4440259.0,"BH Tài sản":8214738.0,"BH Hàng hóa vận chuyển":2840014.0,"BH Hàng không":1145167.0,"BH Xe cơ giới":17804509.0,"BH Cháy nổ":10690766.0,"BH Thân tàu & TNDS":2957306.0,"BH Trách nhiệm":1794820.0,"BH Tín dụng & Rủi ro TC":946466.0,"BH Nông nghiệp":42580.0},"2024":{"BH Sức khỏe":24655425.65,"BH Khác":5555496.23,"BH Tài sản":7983083.44,"BH Hàng hóa vận chuyển":3187309.21,"BH Hàng không":1043054.18,"BH Xe cơ giới":18781560.82,"BH Cháy nổ":12132629.65,"BH Thân tàu & TNDS":3342286.32,"BH Trách nhiệm":1911436.6,"BH Tín dụng & Rủi ro TC":891996.11,"BH Nông nghiệp":44366.97}},"lob_claims":{"2013":{"BH Sức khỏe":2162930.0,"BH Hàng hóa vận chuyển":489871.0,"BH Hàng không":95553.0,"BH Xe cơ giới":3237388.0,"BH Cháy nổ":894546.0,"BH Khác":3253.0,"BH Thân tàu & TNDS":1732621.0,"BH Trách nhiệm":78522.0,"BH Nông nghiệp":553899.0,"BH Tín dụng & Rủi ro TC":33220.0,"BH Tài sản":1429443.0},"2014":{"BH Sức khỏe":2361233.0,"BH Tài sản":1950748.0,"BH Hàng hóa vận chuyển":564378.0,"BH Hàng không":93941.0,"BH Xe cơ giới":3505238.0,"BH Cháy nổ":1277926.0,"BH Thân tàu & TNDS":939455.0,"BH Trách nhiệm":77822.0,"BH Tín dụng & Rủi ro TC":15610.0,"BH Khác":32395.0,"BH Nông nghiệp":68367.0},"2015":{"BH Sức khỏe":2666160.0,"BH Tài sản":2895363.0,"BH Hàng hóa vận chuyển":743462.0,"BH Hàng không":90323.0,"BH Xe cơ giới":4283089.0,"BH Cháy nổ":1886049.0,"BH Thân tàu & TNDS":949212.0,"BH Trách nhiệm":89228.0,"BH Tín dụng & Rủi ro TC":48027.0,"BH Khác":6679.0,"BH Nông nghiệp":7284.0},"2016":{"BH Sức khỏe":3137477.0,"BH Tài sản":1349580.0,"BH Hàng hóa vận chuyển":504958.0,"BH Hàng không":197803.0,"BH Xe cơ giới":5775963.0,"BH Cháy nổ":1137178.0,"BH Thân tàu & TNDS":792614.0,"BH Trách nhiệm":91827.0,"BH Tín dụng & Rủi ro TC":17309.0,"BH Khác":46735.0,"BH Nông nghiệp":7724.0},"2017":{"BH Sức khỏe":3595176.0,"BH Tài sản":1559233.0,"BH Hàng hóa vận chuyển":711239.0,"BH Hàng không":102396.0,"BH Xe cơ giới":7264785.0,"BH Cháy nổ":1188290.0,"BH Thân tàu & TNDS":1197675.0,"BH Trách nhiệm":133738.0,"BH Tín dụng & Rủi ro TC":78283.0,"BH Khác":34197.0,"BH Nông nghiệp":1778.0},"2018":{"BH Sức khỏe":4220057.54,"BH Tài sản":2632730.48,"BH Hàng hóa vận chuyển":622388.46,"BH Hàng không":515485.34,"BH Xe cơ giới":8299705.81,"BH Cháy nổ":1586449.93,"BH Thân tàu & TNDS":1559682.18,"BH Trách nhiệm":144429.85,"BH Tín dụng & Rủi ro TC":38066.78,"BH Khác":44054.48,"BH Nông nghiệp":85757.35},"2019":{"BH Sức khỏe":5267744.0,"BH Tài sản":2431332.0,"BH Hàng hóa vận chuyển":650762.0,"BH Hàng không":349546.0,"BH Xe cơ giới":8779250.0,"BH Cháy nổ":1843377.0,"BH Thân tàu & TNDS":1154624.0,"BH Trách nhiệm":116616.0,"BH Tín dụng & Rủi ro TC":52402.0,"BH Khác":40942.0,"BH Nông nghiệp":13359.0},"2020":{"BH Sức khỏe":5395095.92,"BH Tài sản":2783452.91,"BH Hàng hóa vận chuyển":562942.5,"BH Hàng không":923130.85,"BH Xe cơ giới":8032110.79,"BH Cháy nổ":1537721.17,"BH Thân tàu & TNDS":1071451.43,"BH Trách nhiệm":172117.37,"BH Tín dụng & Rủi ro TC":89176.09,"BH Khác":19541.47,"BH Nông nghiệp":385.0},"2021":{"BH Sức khỏe":4923565.35,"BH Tài sản":2466902.72,"BH Hàng hóa vận chuyển":699884.01,"BH Hàng không":492409.86,"BH Xe cơ giới":7282713.47,"BH Cháy nổ":1419036.23,"BH Thân tàu & TNDS":1755328.31,"BH Trách nhiệm":145921.7,"BH Tín dụng & Rủi ro TC":254943.95,"BH Khác":31554.73,"BH Nông nghiệp":4741.0},"2022":{"BH Sức khỏe":6948673.31,"BH Tài sản":2229899.83,"BH Hàng hóa vận chuyển":771009.38,"BH Hàng không":85671.99,"BH Xe cơ giới":9091155.85,"BH Cháy nổ":2359916.22,"BH Thân tàu & TNDS":1084572.33,"BH Trách nhiệm":258839.0,"BH Tín dụng & Rủi ro TC":95094.54,"BH Khác":62566.68,"BH Nông nghiệp":2825.0},"2023":{"BH Sức khỏe":6050289.0,"BH Khác":2461542.0,"BH Tài sản":1759865.0,"BH Hàng hóa vận chuyển":978507.0,"BH Hàng không":159556.0,"BH Xe cơ giới":9383653.0,"BH Cháy nổ":1909580.0,"BH Thân tàu & TNDS":1070884.0,"BH Trách nhiệm":303896.0,"BH Tín dụng & Rủi ro TC":75218.0,"BH Nông nghiệp":2503.0},"2024":{"BH Sức khỏe":5738016.98,"BH Khác":3071361.84,"BH Tài sản":2033554.88,"BH Hàng hóa vận chuyển":770020.62,"BH Hàng không":88634.6,"BH Xe cơ giới":8701232.05,"BH Cháy nổ":1792755.74,"BH Thân tàu & TNDS":1200013.08,"BH Trách nhiệm":258968.41,"BH Tín dụng & Rủi ro TC":326992.64,"BH Nông nghiệp":1243.0}}};
+const C={navy:'#1F3864',blue:'#2E75B6',lblue:'#BDD7EE',orange:'#E26B0A',green:'#375623',red:'#C00000',gold:'#C9A038',gray:'#8c8c8c',
+  lob:['#2E75B6','#E26B0A','#C00000','#375623','#7030A0','#00B0F0','#C9A038','#92D050','#FF0066','#404040','#BFBFBF']};
+const YS=D.years,LS=D.lobs,CS=D.companies;
+
+/* ── TOOLTIP ── */
+const TT=document.getElementById('tt');
+function showTT(e,html){TT.innerHTML=html;TT.style.display='block';moveTT(e)}
+function moveTT(e){
+  const x=e.clientX+14,y=e.clientY-10;
+  const w=TT.offsetWidth,ww=window.innerWidth;
+  TT.style.left=(x+w>ww?x-w-20:x)+'px';
+  TT.style.top=y+'px';
+}
+function hideTT(){TT.style.display='none'}
+
+/* ── FORMAT ── */
+function fT(v,d=1){if(!v)return '-';return(v/1000).toFixed(d).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function fM(v){return v?Math.round(v).toLocaleString():'-'}
+function fP(v,d=1){if(v==null||isNaN(v))return '-';return(v*100).toFixed(d)+'%'}
+function gr(a,b){return(a&&b&&b>0)?(a-b)/b:null}
+function updn(v){if(!v||isNaN(v))return '';return v>=0?`<span class="up">▲ ${(v*100).toFixed(1)}%</span>`:`<span class="dn">▼ ${(Math.abs(v)*100).toFixed(1)}%</span>`}
+function lc(l){const i=LS.indexOf(l);return i>=0?C.lob[i%C.lob.length]:C.gray}
+function lrCls(v){if(!v)return '';return v>=.8?'lrh':v>=.6?'lrm':'lrl'}
+
+/* ═══════════════════════════════════════════════════
+   CHARTING ENGINE – Pure SVG, zero dependencies
+   ═══════════════════════════════════════════════════ */
+const PAD={top:14,right:14,bot:32,left:52};
+
+function niceScale(min,max,ticks=5){
+  const range=max-min||1;
+  const rough=range/ticks;
+  const mag=Math.pow(10,Math.floor(Math.log10(rough)));
+  const nice=[1,2,2.5,5,10].map(f=>f*mag).find(f=>f>=rough)||mag*10;
+  const lo=Math.floor(min/nice)*nice;
+  const hi=Math.ceil(max/nice)*nice;
+  const arr=[];for(let v=lo;v<=hi+1e-9;v+=nice)arr.push(parseFloat(v.toFixed(10)));
+  return{min:lo,max:hi,step:nice,ticks:arr};
+}
+
+/* LINE CHART */
+function lineChart(el,series,labels,{h=230,yFmt=v=>v.toFixed(0),pct=false,yMin=null}={}){
+  const W=el.clientWidth||600;
+  const pw=W-PAD.left-PAD.right, ph=h-PAD.top-PAD.bot;
+  const allVals=series.flatMap(s=>s.data.filter(v=>v!=null));
+  const rawMin=pct?0:(yMin!=null?yMin:Math.min(0,...allVals));
+  const rawMax=Math.max(...allVals)*1.05;
+  const sc=niceScale(rawMin,rawMax);
+  const xS=i=>PAD.left+i/(labels.length-1)*pw;
+  const yS=v=>PAD.top+ph-(v-sc.min)/(sc.max-sc.min)*ph;
+  let svg=`<svg viewBox="0 0 ${W} ${h}" style="height:${h}px">`;
+  // grid & y-axis
+  sc.ticks.forEach(t=>{
+    const y=yS(t);
+    svg+=`<line x1="${PAD.left}" x2="${W-PAD.right}" y1="${y}" y2="${y}" stroke="#f0f0f0" stroke-width="1"/>
+          <text x="${PAD.left-5}" y="${y+4}" text-anchor="end" font-size="10" fill="#888">${yFmt(t)}${pct?'%':''}</text>`;
+  });
+  // x-axis labels
+  labels.forEach((l,i)=>{
+    svg+=`<text x="${xS(i)}" y="${h-4}" text-anchor="middle" font-size="10" fill="#888">${l}</text>`;
+  });
+  // series
+  series.forEach((s,si)=>{
+    const col=s.color||C.blue;
+    const dash=s.dash?`stroke-dasharray="${s.dash}"`:'';
+    // area
+    if(s.fill){
+      const pts=s.data.map((v,i)=>v!=null?`${xS(i)},${yS(v)}`:null).filter(Boolean);
+      if(pts.length>1){
+        const first=s.data.findIndex(v=>v!=null),last=s.data.length-1-[...s.data].reverse().findIndex(v=>v!=null);
+        svg+=`<polygon points="${xS(first)},${yS(sc.min)} ${pts.join(' ')} ${xS(last)},${yS(sc.min)}" fill="${col}" opacity=".12"/>`;
+      }
+    }
+    // line (connect non-null)
+    let path='',inLine=false;
+    s.data.forEach((v,i)=>{
+      if(v!=null){
+        path+=`${inLine?'L':'M'}${xS(i).toFixed(1)},${yS(v).toFixed(1)} `;
+        inLine=true;
+      } else inLine=false;
+    });
+    if(path) svg+=`<path d="${path}" fill="none" stroke="${col}" stroke-width="${s.w||2}" ${dash} stroke-linejoin="round" stroke-linecap="round"/>`;
+    // points + hover
+    s.data.forEach((v,i)=>{
+      if(v==null) return;
+      const cx=xS(i).toFixed(1),cy=yS(v).toFixed(1);
+      svg+=`<circle cx="${cx}" cy="${cy}" r="4" fill="${col}" stroke="#fff" stroke-width="1.5"
+        onmouseenter="showTT(event,'<b>${s.label}</b><br>${labels[i]}: ${yFmt(v)}${pct?'%':''}')"
+        onmousemove="moveTT(event)" onmouseleave="hideTT()"/>`;
+    });
+  });
+  svg+='</svg>';
+  // legend
+  const lgd=series.map(s=>`<span class="lgd-item"><span class="lgd-swatch" style="background:${s.color||C.blue};height:${s.dash?'0':'3'}px;border-top:${s.dash?'2px dashed':'none'} ${s.color||C.blue}"></span>${s.label}</span>`).join('');
+  el.innerHTML=svg+`<div class="lgd">${lgd}</div>`;
+}
+
+/* BAR CHART vertical */
+function barChart(el,series,labels,{h=210,yFmt=v=>v.toFixed(0),pct=false,stack=false}={}){
+  const W=el.clientWidth||600;
+  const pw=W-PAD.left-PAD.right,ph=h-PAD.top-PAD.bot;
+  const n=labels.length,ns=series.length;
+  const allVals=series.flatMap(s=>s.data.filter(v=>v!=null));
+  const rawMax=Math.max(0,...allVals)*1.08;
+  const rawMin=Math.min(0,...allVals.filter(v=>v<0))*1.08||0;
+  const sc=niceScale(rawMin,rawMax);
+  const bw=Math.max(4,pw/n*(ns>1?.35:.55));
+  const gap=pw/n;
+  const xBase=i=>PAD.left+gap*i+gap/2;
+  const yS=v=>PAD.top+ph-(v-sc.min)/(sc.max-sc.min)*ph;
+  const y0=yS(0);
+  let svg=`<svg viewBox="0 0 ${W} ${h}" style="height:${h}px">`;
+  sc.ticks.forEach(t=>{
+    const y=yS(t);
+    svg+=`<line x1="${PAD.left}" x2="${W-PAD.right}" y1="${y}" y2="${y}" stroke="#f0f0f0" stroke-width="1"/>
+          <text x="${PAD.left-4}" y="${y+4}" text-anchor="end" font-size="10" fill="#888">${yFmt(t)}${pct?'%':''}</text>`;
+  });
+  labels.forEach((l,i)=>svg+=`<text x="${xBase(i)}" y="${h-4}" text-anchor="middle" font-size="10" fill="#888">${l}</text>`);
+  series.forEach((s,si)=>{
+    const col=s.color||C.blue;
+    const off=(si-(ns-1)/2)*bw*(ns>1?1.15:1);
+    s.data.forEach((v,i)=>{
+      if(v==null) return;
+      const x=(xBase(i)+off-bw/2).toFixed(1);
+      const y=v>=0?yS(v).toFixed(1):y0.toFixed(1);
+      const bh=Math.abs(yS(v)-y0).toFixed(1);
+      svg+=`<rect x="${x}" y="${y}" width="${bw.toFixed(1)}" height="${bh}" rx="2" fill="${col}" opacity=".88"
+        onmouseenter="showTT(event,'<b>${s.label}</b><br>${labels[i]}: ${v>=0?'':'−'}${yFmt(Math.abs(v))}${pct?'%':''}')"
+        onmousemove="moveTT(event)" onmouseleave="hideTT()"/>`;
+    });
+  });
+  svg+='</svg>';
+  const lgd=ns>1?series.map(s=>`<span class="lgd-item"><span class="lgd-dot" style="background:${s.color||C.blue}"></span>${s.label}</span>`).join(''):'';
+  el.innerHTML=svg+(lgd?`<div class="lgd">${lgd}</div>`:'');
+}
+
+/* HORIZONTAL BAR */
+function hBarChart(el,labels,values,colors,{h=null,xFmt=v=>v.toFixed(0),pct=false,max=null}={}){
+  const bh=22,pad={top:6,bot:14,left:130,right:50};
+  const nh=h||(labels.length*bh+pad.top+pad.bot+10);
+  const W=el.clientWidth||500;
+  const pw=W-pad.left-pad.right;
+  const maxV=max||Math.max(...values)*1.05||1;
+  let svg=`<svg viewBox="0 0 ${W} ${nh}" style="height:${nh}px">`;
+  // grid lines
+  [0,.25,.5,.75,1].forEach(f=>{
+    const x=pad.left+f*pw;
+    svg+=`<line x1="${x}" x2="${x}" y1="${pad.top}" y2="${nh-pad.bot}" stroke="#f0f0f0" stroke-width="1"/>
+          <text x="${x}" y="${nh-2}" text-anchor="middle" font-size="10" fill="#888">${xFmt(f*maxV)}${pct?'%':''}</text>`;
+  });
+  labels.forEach((l,i)=>{
+    const y=pad.top+i*bh;
+    const bw=Math.max(0,(values[i]||0)/maxV*pw);
+    const col=Array.isArray(colors)?colors[i]:colors;
+    svg+=`<text x="${pad.left-6}" y="${y+bh*.65}" text-anchor="end" font-size="10.5" fill="#333">${l}</text>
+          <rect x="${pad.left}" y="${y+3}" width="${bw.toFixed(1)}" height="${bh-6}" rx="3" fill="${col}" opacity=".85"
+            onmouseenter="showTT(event,'<b>${l}</b><br>${xFmt(values[i]||0)}${pct?'%':''}')"
+            onmousemove="moveTT(event)" onmouseleave="hideTT()"/>
+          <text x="${pad.left+bw+4}" y="${y+bh*.65}" font-size="10" fill="#555">${xFmt(values[i]||0)}${pct?'%':''}</text>`;
+  });
+  svg+='</svg>';
+  el.innerHTML=svg;
+}
+
+/* DONUT CHART */
+function donutChart(el,labels,values,colors,{h=200,inner=.55}={}){
+  const W=el.clientWidth||280;
+  const cx=W/2,cy=h/2,R=Math.min(cx,cy)-10,ri=R*inner;
+  const total=values.reduce((a,b)=>a+b,0)||1;
+  let ang=-Math.PI/2,svg=`<svg viewBox="0 0 ${W} ${h}" style="height:${h}px">`;
+  values.forEach((v,i)=>{
+    const a=v/total*2*Math.PI;
+    const x1=cx+R*Math.cos(ang),y1=cy+R*Math.sin(ang);
+    const x2=cx+R*Math.cos(ang+a),y2=cy+R*Math.sin(ang+a);
+    const ix1=cx+ri*Math.cos(ang),iy1=cy+ri*Math.sin(ang);
+    const ix2=cx+ri*Math.cos(ang+a),iy2=cy+ri*Math.sin(ang+a);
+    const large=a>Math.PI?1:0;
+    const col=colors[i%colors.length];
+    const pct=(v/total*100).toFixed(1);
+    svg+=`<path d="M${ix1.toFixed(1)},${iy1.toFixed(1)} L${x1.toFixed(1)},${y1.toFixed(1)} A${R},${R} 0 ${large} 1 ${x2.toFixed(1)},${y2.toFixed(1)} L${ix2.toFixed(1)},${iy2.toFixed(1)} A${ri},${ri} 0 ${large} 0 ${ix1.toFixed(1)},${iy1.toFixed(1)} Z"
+      fill="${col}" stroke="#fff" stroke-width="1.5" opacity=".9"
+      onmouseenter="showTT(event,'<b>${labels[i]}</b><br>${fM(v)} triệu<br>${pct}% thị trường')"
+      onmousemove="moveTT(event)" onmouseleave="hideTT()"/>`;
+    ang+=a;
+  });
+  svg+='</svg>';
+  // legend
+  const maxShow=6;
+  const lgd=labels.slice(0,maxShow).map((l,i)=>
+    `<span class="lgd-item"><span class="lgd-dot" style="background:${colors[i%colors.length]};width:9px;height:9px"></span><span style="font-size:10px;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${l.replace('BH ','')}</span></span>`).join('');
+  el.innerHTML=svg+`<div class="lgd" style="justify-content:center;margin-top:4px">${lgd}${labels.length>maxShow?`<span style="font-size:10px;color:#888">+${labels.length-maxShow} khác</span>`:''}</div>`;
+}
+
+/* ═══════════════════════════════════════════════════
+   STATE & NAVIGATION
+   ═══════════════════════════════════════════════════ */
+let aTab='ov',selCo=null,selLob=null;
+
+function tab(t,btn){
+  aTab=t;
+  document.querySelectorAll('.tc').forEach(e=>e.classList.remove('act'));
+  document.getElementById('tab-'+t).classList.add('act');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('act'));
+  btn.classList.add('act');
+  buildAside(t);
+  if(t==='ov')renderOv();
+  if(t==='co'&&selCo)renderCo(selCo);
+  if(t==='lob'&&selLob)renderLob(selLob);
+}
+
+/* ── ASIDE ── */
+function buildAside(t){
+  const sl=document.getElementById('slist');
+  document.getElementById('srch').style.display=t==='co'?'block':'none';
+  sl.innerHTML='';
+  if(t==='ov'){
+    document.getElementById('ashdr').textContent='Nghiệp vụ bảo hiểm';
+    LS.forEach((l,i)=>{
+      const r=D.lob_revenue['2024'][l]||0,c=D.lob_claims['2024'][l]||0,lr=r>0?c/r:0;
+      const d=document.createElement('div');d.className='li';
+      d.innerHTML=`<span class="dot" style="background:${lc(l)}"></span><span style="flex:1;font-size:11px">${l.replace('BH ','')}</span>
+        <span style="font-size:9px;color:${lr>=.8?C.red:lr>=.6?C.orange:C.green}">${fP(lr)}</span>`;
+      sl.appendChild(d);
+    });
+    return;
+  }
+  if(t==='co'){
+    document.getElementById('ashdr').textContent='Công ty (thị phần 2024)';
+    renderCoList(CS);return;
+  }
+  if(t==='lob'){
+    document.getElementById('ashdr').textContent='Nghiệp vụ bảo hiểm';
+    const maxR=Math.max(...LS.map(l=>D.lob_revenue['2024'][l]||0));
+    LS.forEach(l=>{
+      const r=D.lob_revenue['2024'][l]||0;
+      const d=document.createElement('div');
+      d.className='li'+(l===selLob?' act':'');
+      d.setAttribute('data-lob',l);
+      d.innerHTML=`<span class="dot" style="background:${lc(l)}"></span>
+        <span style="flex:1;font-size:11px">${l}</span>
+        <div class="br"><div class="bf" style="width:${r>0?(r/maxR*100).toFixed(0):0}%"></div></div>`;
+      d.onclick=()=>renderLob(l);
+      sl.appendChild(d);
+    });
+  }
+}
+
+function renderCoList(cos){
+  const sl=document.getElementById('slist');sl.innerHTML='';
+  const maxD=Math.max(...CS.map(c=>D.company_data[c]?.['2024']?.direct||0));
+  cos.forEach(co=>{
+    const d=D.company_data[co]?.['2024']?.direct||0;
+    const idx=CS.indexOf(co);
+    const el=document.createElement('div');
+    el.className='li'+(co===selCo?' act':'');
+    el.setAttribute('data-co',co);
+    el.innerHTML=`<span class="rk">${idx+1}</span>
+      <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:125px">${co}</span>
+      <div class="br"><div class="bf" style="width:${d>0?(d/maxD*100).toFixed(0):0}%"></div></div>`;
+    el.onclick=()=>renderCo(co);
+    sl.appendChild(el);
+  });
+}
+function filterCo(){
+  const q=document.getElementById('sin').value.toLowerCase();
+  renderCoList(CS.filter(c=>c.toLowerCase().includes(q)));
+}
+
+/* ═══════════════════════════════════════════════════
+   RENDER OVERVIEW
+   ═══════════════════════════════════════════════════ */
+function renderOv(){
+  const d24=D.market['2024'].direct,n24=D.market['2024'].net;
+  const d23=D.market['2023'].direct,d13=D.market['2013'].direct;
+  const cagr=Math.pow(d24/d13,1/11)-1,g24=(d24-d23)/d23;
+  const ncos=CS.filter(c=>D.company_data[c]?.['2024']?.direct>0).length;
+  document.getElementById('ovkpis').innerHTML=`
+    <div class="kc"><div class="kv">${fT(d24)} tỷ</div><div class="kl">Phí BH Gốc 2024</div><div class="ks">${updn(g24)} vs 2023</div></div>
+    <div class="kc"><div class="kv">${fT(n24)} tỷ</div><div class="kl">Phí Giữ Lại 2024</div><div class="ks">Giữ lại: ${(n24/d24*100).toFixed(1)}%</div></div>
+    <div class="kc"><div class="kv">${(cagr*100).toFixed(1)}%</div><div class="kl">CAGR 2013–2024</div></div>
+    <div class="kc"><div class="kv">${ncos} DN</div><div class="kl">Hoạt động 2024</div></div>`;
+  document.getElementById('hkpis').innerHTML=`
+    <div class="hkpi"><b>${fT(d24,0)} tỷ</b><span>Phí BH Gốc 2024</span></div>
+    <div class="hkpi"><b>${(cagr*100).toFixed(1)}%</b><span>CAGR 11 năm</span></div>
+    <div class="hkpi"><b>${ncos} DN</b><span>Hoạt động</span></div>`;
+
+  lineChart(document.getElementById('ovT'),[
+    {label:'Phí BH Gốc',data:YS.map(y=>D.market[y].direct/1000),color:C.blue,fill:true,w:2.5},
+    {label:'Phí Giữ Lại',data:YS.map(y=>D.market[y].net/1000||null),color:C.green,fill:true,w:2,dash:'6,3'}
+  ],YS,{h:230,yFmt:v=>v.toFixed(0)});
+
+  const lRevs=LS.map(l=>D.lob_revenue['2024'][l]||0);
+  donutChart(document.getElementById('ovP'),LS,lRevs,C.lob,{h:200});
+
+  const gws=YS.map((y,i)=>i>0?gr(D.market[y].direct,D.market[YS[i-1]].direct)*100:null);
+  barChart(document.getElementById('ovG'),[{label:'Tăng trưởng',data:gws,color:null}],YS,
+    {h:200,yFmt:v=>v.toFixed(1),pct:true});
+  // color each bar
+  setTimeout(()=>{
+    const rects=document.querySelectorAll('#ovG rect');
+    rects.forEach((r,i)=>{const v=gws[i+1]||gws[i];if(v!=null)r.setAttribute('fill',v>=0?C.blue:C.red);});
+  },0);
+
+  const lrs=LS.map(l=>{const rv=D.lob_revenue['2024'][l]||0,cl=D.lob_claims['2024'][l]||0;return rv>0?cl/rv*100:0;});
+  const lrColors=lrs.map(v=>v>=80?C.red:v>=60?C.orange:C.green);
+  hBarChart(document.getElementById('ovL'),LS.map(l=>l.replace('BH ','')),lrs,lrColors,{pct:true,max:100,xFmt:v=>v.toFixed(0)});
+
+  const top10=CS.slice(0,10),t10r=top10.map(c=>(D.company_data[c]?.['2024']?.direct||0)/1000);
+  const t10col=top10.map((_,i)=>i===0?C.orange:C.blue);
+  hBarChart(document.getElementById('ovTop'),top10,t10r,t10col,{xFmt:v=>v.toFixed(0)});
+
+  const ret=YS.map(y=>{const d=D.market[y].direct,n=D.market[y].net;return(d&&n)?n/d*100:null;});
+  lineChart(document.getElementById('ovR'),[{label:'Tỷ lệ giữ lại',data:ret,color:C.orange,fill:true,w:2.5}],
+    YS,{h:200,yFmt:v=>v.toFixed(0),pct:true,yMin:0});
+}
+
+/* ═══════════════════════════════════════════════════
+   RENDER COMPANY
+   ═══════════════════════════════════════════════════ */
+function renderCo(co){
+  selCo=co;
+  document.querySelectorAll('[data-co]').forEach(e=>e.classList.toggle('act',e.getAttribute('data-co')===co));
+  const cd=D.company_data[co];
+  const d24=cd?.['2024']?.direct||0,n24=cd?.['2024']?.net||0,d23=cd?.['2023']?.direct||0;
+  const mkt=D.market['2024'].direct,yoy=gr(d24,d23),sh=d24/mkt;
+  const fy=YS.find(y=>cd?.[y]?.direct>0),df=cd?.[fy]?.direct||0,ny=2024-fy;
+  const cagr=(fy&&df&&d24&&ny>0)?Math.pow(d24/df,1/ny)-1:null;
+  document.getElementById('cotit').textContent='🏢 '+co;
+  document.getElementById('cometa').textContent=`Thị phần 2024: ${fP(sh)} | Xếp hạng: #${CS.indexOf(co)+1}/${CS.length}`;
+  document.getElementById('cokpis').innerHTML=`
+    <div class="kc"><div class="kv">${fT(d24)} tỷ</div><div class="kl">Phí BH Gốc 2024</div><div class="ks">${updn(yoy)} vs 2023</div></div>
+    <div class="kc"><div class="kv">${fT(n24)} tỷ</div><div class="kl">Phí Giữ Lại 2024</div><div class="ks">${d24>0?(n24/d24*100).toFixed(1)+'%':'–'}</div></div>
+    <div class="kc"><div class="kv">${fP(sh)}</div><div class="kl">Thị phần 2024</div></div>
+    ${cagr!=null?`<div class="kc"><div class="kv">${(cagr*100).toFixed(1)}%</div><div class="kl">CAGR từ ${fy}</div></div>`:''}`;
+
+  lineChart(document.getElementById('coT'),[
+    {label:'Phí BH Gốc',data:YS.map(y=>(cd?.[y]?.direct||0)/1000||null),color:C.blue,fill:true,w:2.5},
+    {label:'Phí Giữ Lại',data:YS.map(y=>(cd?.[y]?.net||0)/1000||null),color:C.green,fill:true,w:2,dash:'6,3'}
+  ],YS,{h:220,yFmt:v=>v.toFixed(1)});
+
+  const gd=YS.map((y,i)=>{if(i===0)return null;const p=cd?.[YS[i-1]]?.direct,c=cd?.[y]?.direct;return(p&&c&&p>0)?(c-p)/p*100:null;});
+  barChart(document.getElementById('coG'),[{label:'Tăng trưởng',data:gd}],YS,{h:220,yFmt:v=>v.toFixed(1),pct:true});
+  setTimeout(()=>{
+    document.querySelectorAll('#coG rect').forEach((r,i)=>{const v=gd[i+1]||gd[i];if(v!=null)r.setAttribute('fill',v>=0?C.blue:C.red);});
+  },0);
+
+  donutChart(document.getElementById('coS'),[co,'Các DN khác'],[d24,mkt-d24>0?mkt-d24:0],[C.orange,C.lblue],{h:190});
+
+  const rt=YS.map(y=>{const d=cd?.[y]?.direct,n=cd?.[y]?.net;return(d&&n&&d>0)?n/d*100:null;});
+  lineChart(document.getElementById('coR'),[{label:'Tỷ lệ giữ lại',data:rt,color:C.orange,fill:true,w:2.5}],
+    YS,{h:190,yFmt:v=>v.toFixed(0),pct:true,yMin:0});
+
+  let h=`<thead><tr><th>Năm</th><th>Phí BH Gốc (tr.đ)</th><th>Phí Giữ Lại</th><th>% Giữ Lại</th><th>Tổng TT (tr.đ)</th><th>Thị Phần</th><th>Tăng Trưởng</th></tr></thead><tbody>`;
+  YS.forEach((y,i)=>{
+    const d=cd?.[y]?.direct||0,n=cd?.[y]?.net||0;if(!d)return;
+    const mktY=D.market[y].direct,ret=d>0?n/d:null;
+    const prev=cd?.[YS[i-1]]?.direct,gv=prev&&d&&prev>0?gr(d,prev):null;
+    h+=`<tr><td>${y}</td><td>${fM(d)}</td><td>${fM(n)||'-'}</td><td>${ret?fP(ret):'-'}</td><td>${fM(mktY)}</td><td>${fP(d/mktY)}</td>
+    <td>${gv!=null?`<span class="${gv>=0?'up':'dn'}">${gv>=0?'▲':'▼'} ${(Math.abs(gv)*100).toFixed(1)}%</span>`:'-'}</td></tr>`;
+  });
+  document.getElementById('coTbl').innerHTML=h+'</tbody>';
+}
+
+/* ═══════════════════════════════════════════════════
+   RENDER LOB
+   ═══════════════════════════════════════════════════ */
+function renderLob(lob){
+  selLob=lob;
+  document.querySelectorAll('[data-lob]').forEach(e=>e.classList.toggle('act',e.getAttribute('data-lob')===lob));
+  const r24=D.lob_revenue['2024'][lob]||0,c24=D.lob_claims['2024'][lob]||0,r23=D.lob_revenue['2023'][lob]||0;
+  const mkt=D.market['2024'].direct,yoy=gr(r24,r23),lr24=r24>0?c24/r24:null,sh=r24/mkt;
+  const fy=YS.find(y=>D.lob_revenue[y][lob]>0),rf=D.lob_revenue[fy]?.[lob]||0,ny=2024-fy;
+  const cagr=(fy&&rf&&r24&&ny>0)?Math.pow(r24/rf,1/ny)-1:null;
+  document.getElementById('lobtit').textContent='📋 '+lob;
+  document.getElementById('lobmeta').textContent=`Tỷ trọng 2024: ${fP(sh)} | Tỷ lệ bồi thường 2024: ${lr24!=null?fP(lr24):'-'}`;
+  document.getElementById('lobdh').style.background=`linear-gradient(135deg,#375623,${lc(lob)})`;
+  document.getElementById('lobkpis').innerHTML=`
+    <div class="kc"><div class="kv">${fT(r24)} tỷ</div><div class="kl">Phí BH Gốc 2024</div><div class="ks">${updn(yoy)} vs 2023</div></div>
+    <div class="kc"><div class="kv">${fT(c24)} tỷ</div><div class="kl">Bồi Thường Gốc 2024</div><div class="ks">TL: ${lr24!=null?fP(lr24):'-'}</div></div>
+    <div class="kc"><div class="kv">${fP(sh)}</div><div class="kl">Tỷ trọng TT 2024</div></div>
+    ${cagr!=null?`<div class="kc"><div class="kv">${(cagr*100).toFixed(1)}%</div><div class="kl">CAGR từ ${fy}</div></div>`:''}`;
+
+  const col=lc(lob);
+  barChart(document.getElementById('lobRev'),[{label:'Phí BH Gốc',data:YS.map(y=>(D.lob_revenue[y][lob]||0)/1000),color:col}],YS,{h:200,yFmt:v=>v.toFixed(0)});
+  barChart(document.getElementById('lobCls'),[{label:'Bồi thường',data:YS.map(y=>(D.lob_claims[y][lob]||0)/1000),color:C.red}],YS,{h:200,yFmt:v=>v.toFixed(0)});
+
+  const ls=YS.map(y=>{const r=D.lob_revenue[y][lob]||0,c=D.lob_claims[y][lob]||0;return r>0?c/r*100:null;});
+  lineChart(document.getElementById('lobLR'),[
+    {label:'Tỷ lệ BT',data:ls,color:C.orange,fill:true,w:2.5},
+    {label:'Ngưỡng 80%',data:YS.map(()=>80),color:C.red+'88',w:1.5,dash:'6,4'},
+    {label:'Ngưỡng 60%',data:YS.map(()=>60),color:C.orange+'88',w:1.5,dash:'6,4'}
+  ],YS,{h:200,yFmt:v=>v.toFixed(0),pct:true,yMin:0});
+
+  donutChart(document.getElementById('lobSh'),[lob.replace('BH ',''),'Các NV khác'],[r24,mkt-r24>0?mkt-r24:0],[col,C.lblue],{h:190});
+
+  const lg=YS.map((y,i)=>{if(i===0)return null;const r=D.lob_revenue[y][lob],rp=D.lob_revenue[YS[i-1]][lob];return(r&&rp&&rp>0)?(r-rp)/rp*100:null;});
+  const mg=YS.map((y,i)=>{if(i===0)return null;const d=D.market[y].direct,dp=D.market[YS[i-1]].direct;return(d&&dp&&dp>0)?(d-dp)/dp*100:null;});
+  lineChart(document.getElementById('lobVM'),[
+    {label:lob.replace('BH ',''),data:lg,color:col,w:2.5,fill:false},
+    {label:'Toàn TT',data:mg,color:C.gray,w:2,dash:'5,3',fill:false}
+  ],YS,{h:190,yFmt:v=>v.toFixed(0),pct:true});
+
+  let h=`<thead><tr><th>Năm</th><th>Phí BH Gốc (tr.đ)</th><th>Bồi Thường (tr.đ)</th><th>Tỷ Lệ BT</th><th>Tỷ Trọng TT</th><th>Tăng Trưởng Phí</th></tr></thead><tbody>`;
+  YS.forEach((y,i)=>{
+    const r=D.lob_revenue[y][lob]||0,c=D.lob_claims[y][lob]||0,mktY=D.market[y].direct;
+    const lr=r>0?c/r:null,prev=D.lob_revenue[YS[i-1]]?.[lob],gv=prev&&r&&prev>0?gr(r,prev):null;
+    h+=`<tr><td>${y}</td><td>${fM(r)||'-'}</td><td>${fM(c)||'-'}</td>
+      <td class="${lrCls(lr)}">${lr!=null?fP(lr):'-'}</td>
+      <td>${mktY>0?fP(r/mktY):'-'}</td>
+      <td>${gv!=null?`<span class="${gv>=0?'up':'dn'}">${gv>=0?'▲':'▼'} ${(Math.abs(gv)*100).toFixed(1)}%</span>`:'-'}</td></tr>`;
+  });
+  document.getElementById('lobTbl').innerHTML=h+'</tbody>';
+}
+
+/* ── INIT ── */
+window.addEventListener('load',()=>{
+  renderOv();buildAside('ov');
+  selCo=CS[0];selLob=LS[0];
+});
+window.addEventListener('resize',()=>{
+  if(aTab==='ov')renderOv();
+  else if(aTab==='co'&&selCo)renderCo(selCo);
+  else if(aTab==='lob'&&selLob)renderLob(selLob);
+});
+</script>
+</body>
+</html>
